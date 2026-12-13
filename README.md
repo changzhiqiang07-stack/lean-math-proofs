@@ -1,11 +1,29 @@
-# Lean proofs in number theory and inequalities
+# Lean proofs in number theory, combinatorics and inequalities
 
-本仓库收录用 Lean 4.28.0 标准库验证的数学证明。每份源码都能单独运行，附有中文推导、原题链接和验证记录。
+本仓库收录数学证明和中文推导，附原题链接及 Lean 4.28.0 验证记录。每份源码都能独立运行。**A403164 为部分形式化**，其组合计数论证见正文。
 
 | Result | Proof notes · 中文 | Lean source | Main declarations |
 |---|---|---|---|
+| Fourth-order recurrence for A137644 | [五项递推为什么会抵消？](A137644.md) | [A137644.lean](A137644.lean) | `A137644.recurrence` |
+| 123-avoiding permutations with increasing cycles · **partially formalized** | [三循环与生成函数](A403164.md) | [A403164.lean](A403164.lean) | `A403164.no_three_cycles`, `A403164.combine` |
 | Zagier-reduced forms of discriminant $n^2+4$ and $n^2-4$ | [为什么刚好除以二？](Proof.md) | [Zagier.lean](Zagier.lean) | `Zagier.count_reduced`, `Zagier.A257008`, `Zagier.A257007` |
 | A polynomial inequality for geometric sums | [等系数情形与四次因子](Geometric.md) | [Geometric.lean](Geometric.lean) | `Geometric.equal_coefficients`, `Geometric.sharp_bound`, `Geometric.equality_iff` |
+
+## From a binomial sum to a recurrence
+
+For [OEIS A137644](https://oeis.org/A137644), R. J. Mathar proposed a five-term recurrence for
+
+$
+a_n=\sum_{k=0}^n \binom{n+k}{k}\binom{n+k}{n-k}.
+$
+
+An explicit polynomial of degree five in $k$ turns the linear combination of the five rows into a first difference. The Lean proof starts from the factorial definition of each binomial coefficient and includes both boundary terms.
+
+## Permutations by cycle structure
+
+[A403164](https://oeis.org/A403164) counts permutations avoiding an increasing subsequence of length three whose cycles are increasing when written from their least elements. The written argument splits the generating function into three parts by the number of 3-cycles. For example, the 1,947 permutations of length 12 split into 924 with none, 844 with one and 179 with two.
+
+**Scope of the Lean check.** Lean verifies the cycle restrictions and the final polynomial identity given the three class formulas. The path bijection and the derivation of those formulas are presented in the [written proof](A403164.md).
 
 ## Counting reduced forms
 
@@ -32,11 +50,15 @@ The result treats equal coefficients. The more general statement for nonincreasi
 With [Lean 4.28.0](https://github.com/leanprover/lean4/releases/tag/v4.28.0) or [elan](https://github.com/leanprover/elan) installed, run these commands from the repository root.
 
 ```sh
+lean -DwarningAsError=true A137644.lean
+lean -DwarningAsError=true A403164.lean
 lean -DwarningAsError=true Zagier.lean
 lean -DwarningAsError=true Geometric.lean
 ```
 
 The [verification log](Verification.txt) includes source hashes, exit codes and the output of `#print axioms`. The listed results use only `propext`, `Classical.choice` and `Quot.sound`. No Mathlib installation is required.
+
+For a separate finite check, run `python Check403164.py` with Python 3.10 or later. It compares enumeration by cycle count through length 13 and compares the three class series with the proposed expression through degree 41.
 
 These AI-assisted proofs were developed with OpenAI Codex. The Lean checks establish the formal statements. Historical priority and peer review remain separate questions. This repository makes no claim of first discovery.
 

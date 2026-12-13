@@ -19,3 +19,19 @@ SHA256 F1FDFEB47BF1B0447E8A35621EBE922B6ECFFF2DC0F8B718F1E6477795A1EBD1
 'Geometric.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Geometric.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit code 0
+
+lean -DwarningAsError=true A137644.lean
+SHA256 6534B0A8DC6FE723DB4CAD9F5B81FF4835496CC15C51539D9128C8205CFD30ED
+'A137644.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A137644.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A137644.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+
+lean -DwarningAsError=true A403164.lean
+SHA256 24CA94A6E44DCD5775FDEA45A2FEF9D70FBA3967E2CBB11F5595B4793DC3393C
+'A403164.polynomial_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403164.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403164.no_long_cycle' depends on axioms: [propext, Quot.sound]
+'A403164.interleave' depends on axioms: [propext, Quot.sound]
+'A403164.no_three_cycles' depends on axioms: [propext, Quot.sound]
+exit code 0
