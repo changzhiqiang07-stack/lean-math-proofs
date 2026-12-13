@@ -2,6 +2,13 @@
 
 本仓库收录数学与跨学科研究笔记，附原题链接及 Lean 4.28.0 验证记录。每份 Lean 源码都能独立运行。**A403164 为部分形式化**，其组合计数论证见正文。
 
+## [金融工程 · Financial Engineering](FinancialEngineering/README.md)
+
+- [Heston 累计方差的反例和充分条件](FinancialEngineering/Heston.md) · Log-concavity below the Feller threshold, [conditional means](FinancialEngineering/CIRMean.md) and a proposed [all-horizon comparison near the boundary](FinancialEngineering/CIRUniform.md).
+- [SVI 的波动率下界](FinancialEngineering/SVI.md)与[两翼极值](FinancialEngineering/Wings.md) · A quantitative gap, strict and saturated slopes, and a [rational single-slice convexity screen](FinancialEngineering/SVIScreen.md).
+
+**Partial formalization.** See the [scope and open questions](FinancialEngineering/README.md) and [verification log](FinancialEngineering/Verification.txt).
+
 ## [金融研究笔记 · Finance](Finance/README.md)
 
 - [一人付全款的风险分摊](Finance/Insurance.md) · A proposed proof of Shneer's Conjecture 1 for arbitrary scales, with [exact probabilities and a random-scale extension](Finance/Mixtures.md).
