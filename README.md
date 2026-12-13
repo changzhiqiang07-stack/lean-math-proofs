@@ -2,6 +2,14 @@
 
 本仓库收录数学与跨学科研究笔记，附原题链接及 Lean 4.28.0 验证记录。每份 Lean 源码都能独立运行。**A403164 为部分形式化**，其组合计数论证见正文。
 
+## [金融研究笔记 · Finance](Finance/README.md)
+
+- [一人付全款的风险分摊](Finance/Insurance.md) · A proposed proof of Shneer's Conjecture 1 for arbitrary scales, with [exact probabilities and a random-scale extension](Finance/Mixtures.md).
+- [调仓频率与收益的时间依赖](Finance/Kelly.md) · Adjacent-horizon log growth, equality conditions and [two fixed-market examples](Finance/Markov.md).
+- [自动做市商的联合申报问题](Finance/AMM.md) · Voting by a continuum of liquidity providers, sharp distance bounds and the topology of trading functions.
+
+**Partial formalization.** The [finance index](Finance/README.md) identifies what is checked in Lean and what is proved in writing. [Reproduction log](Finance/Verification.txt).
+
 ## [数学、调度博弈与量子输运](Research/README.md)
 
 - [三台机器与七个任务](Research/LBDR.md) · A checked counterexample to the three-machine number in Theorem 5.4 of arXiv:2604.25301v4, with a proposed general proof of the sharp bound.
