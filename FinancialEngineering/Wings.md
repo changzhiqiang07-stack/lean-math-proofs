@@ -126,8 +126,8 @@ Every term has the indicated sign by (1) and (2). Now **at any zero** of $H$ we 
 $$
 \begin{aligned}
 \frac{\dot H}{x}
-&=[1+q+(1-q)h](q-w/2)-(1-h)\dot q\\
-&\quad -[1+q-(1-q)h](q-1)(1-h)/2\\
+&=\bigl[1+q+(1-q)h\bigr]\, (q-w/2)-(1-h)\dot q\\
+&\quad -\bigl[1+q-(1-q)h\bigr]\, (q-1)(1-h)/2\\
 &=(1-h)\left[C+\frac{(1-h)(1-q)^2}2\right]+h(2q-w)>0 .
 \end{aligned}
 \tag{5}
