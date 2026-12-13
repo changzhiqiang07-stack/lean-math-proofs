@@ -1,6 +1,17 @@
-# Lean proofs in number theory, combinatorics and inequalities
+# Lean proofs and research notes
 
-本仓库收录数学证明和中文推导，附原题链接及 Lean 4.28.0 验证记录。每份源码都能独立运行。**A403164 为部分形式化**，其组合计数论证见正文。
+本仓库收录数学与跨学科研究笔记，附原题链接及 Lean 4.28.0 验证记录。每份 Lean 源码都能独立运行。**A403164 为部分形式化**，其组合计数论证见正文。
+
+## [数学、调度博弈与量子输运](Research/README.md)
+
+- [三台机器与七个任务](Research/LBDR.md) · A checked counterexample to the three-machine number in Theorem 5.4 of arXiv:2604.25301v4, with a proposed general proof of the sharp bound.
+- [不等强度噪声下的慢模](Research/Transport.md) · A fixed-order diffusion limit for finite periodic cells, with a weighted graph extension.
+- [卢卡斯数乘积的五个取值和出现频率](Research/A357520.md) · Exact coefficient sets and counting recurrences for arbitrary positive seeds.
+- [Rule 79 任意初态分类](Research/Rule79.md) · Eventual fixation or alternation at every site, and a counting formula for finite seeds.
+
+**Partial formalization.** The [scope table](Research/README.md) separates Lean theorems from analytical arguments and numerical tests. See the [verification log](Research/Verification.txt) for commands and results.
+
+## Number theory, combinatorics and inequalities
 
 > [!NOTE]
 > **[强哥德巴赫猜想研究笔记](Goldbach/README.md)** · `未解决 / UNSOLVED`
