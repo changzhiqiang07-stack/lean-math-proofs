@@ -1,0 +1,91 @@
+Finance notes | Reproduction log | 2026-12-12
+All commands run from the Finance directory, using the Python standard library.
+Lean (version 4.28.0, x86_64-w64-windows-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+python: 3.10.6
+No external Lean packages. Axiom listings refer to the named declarations.
+All three Python checks run offline.
+
+SHA256 for the checked sources
+42fbff73e171b204c6fd701f2a5fce6b073723b068636793124a975f6fdd47ff  AMM.lean
+66b5a452e4cb06f811041ea516699af29ee39a00f39aff8b8529141319ebd301  CheckAMM.py
+a869690513235f08f388108ead8e65cfde8bdfb9ae32308dc13cdef26d4ab8e7  CheckInsurance.py
+70653201084f5490c8daa3870934d3e9538b93870fd3dad59996b564def3aec5  CheckKelly.py
+86a25ef3c20d2c8165cf903ddcf61d50aeaf51994f0fc103eff3978b01febd43  Insurance.lean
+799cd1f029d2c9a8f71db4cd8423aeb8d013dc7756eba1f58460651fcb01a2c3  Kelly.lean
+6bffad56eef20c9ba7ea80a92070003db6222ddf36bc3a39e38d7dc0497a02f8  Markov.lean
+9a4af7c917ed2fa4457f86c8dab14c1d6dbb453ef1b7f2ee01697a83f49b1eff  ParetoArea.lean
+
+$ lean -DwarningAsError=true AMM.lean
+'AMM.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMM.distance_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMM.square_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMM.tangent_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMM.distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMM.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ python CheckAMM.py
+PASS 900 parameter pairs, both sharp examples per pair.
+PASS 6750 collinear profiles and reports with two equal subgroups.
+PASS three-asset example, all nine ordered ratios.
+exit 0
+
+$ python CheckInsurance.py
+pair a=1, b=1, x=4 [0.432910, 0.433115]
+pair a=1, b=9, x=25 [0.159961, 0.160039]
+pair a=9, b=1, x=25 [0.587745, 0.588011]
+pair a=1, b=9, x=6 [0.166625, 0.166708]
+pair a=1, b=1, x=100 [0.099476, 0.099522]
+three a=1, others=(4,9), x=25 [0.128687, 0.130212]
+three a=4, others=(1,9), x=25 [0.290360, 0.293830]
+three a=9, others=(1,4), x=25 [0.512555, 0.519022]
+PASS closed forms, six strict enlargements and the dependence example.
+exit 0
+
+$ python CheckKelly.py
+n    independent    hidden sign     KL/n
+ 1   0.1823215568   0.1823215568   0.0000000000
+ 2   0.1661869265   0.1981135280   0.0157919712
+ 3   0.1570356877   0.2099918039   0.0276702472
+ 4   0.1497195826   0.2197691622   0.0374476054
+ 5   0.1441254602   0.2279509792   0.0456294225
+ 6   0.1393374465   0.2349611375   0.0526395807
+ 7   0.1353627490   0.2410210974   0.0586995406
+ 8   0.1318378476   0.2463234835   0.0640019267
+ 9   0.1287895593   0.2509908152   0.0686692584
+10   0.1260258871   0.2551314232   0.0728098664
+PASS risky common multiplier, horizons 1 through 5.
+PASS 999 persistence levels, 250 feasible density portfolios.
+exit 0
+
+$ lean -DwarningAsError=true Insurance.lean
+'Insurance.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Insurance.finite_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Insurance.enlargement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Insurance.incumbent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Insurance.exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ lean -DwarningAsError=true Kelly.lean
+'KellyGap.abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellyGap.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellyGap.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellyGap.first_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellyGap.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ lean -DwarningAsError=true Markov.lean
+'KellyMarkov.one_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellyMarkov.two_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellyMarkov.strict_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellyMarkov.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellyMarkov.density_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ lean -DwarningAsError=true ParetoArea.lean
+'ParetoArea.low_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParetoArea.high_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParetoArea.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParetoArea.strict_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParetoArea.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
