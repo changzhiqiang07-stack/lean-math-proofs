@@ -29,7 +29,7 @@ This is the generator including the rate. For the equal-rate ring it is $\gamma\
 
 **Choice of coordinates.** Fix a spanning tree. By integer shifts of vertex cell labels we can and do take $w_e=0$ on its edges. In detail, changing $w_e$ to $w_e+h_{t(e)}-h_{s(e)}$ is conjugation on factor $j$ by the diagonal matrix with entries $e^{-i k_j h_s}$. Solve the tree equations recursively from one root. All projections below use these coordinates.
 
-Let $k_j=\kappa_j+\varepsilon q_j$ for fixed real centers and offsets. Put indices in the same cluster $c$ exactly when their center phase vectors $(e^{-i\kappa_j w_e})_e$ agree. For the ring this is equality modulo $2\pi$. Write $P$ for the orthogonal projection onto the tensor product of the cluster singlets, meaning the common kernel of all $\sum_{j\in c}T_j(X)$ for traceless $X$ and all clusters.
+Let $k_j=\kappa_j+\varepsilon q_j$ for fixed real centers and offsets. Put indices in the same cluster $c$ exactly when their center phases $e^{-i\kappa_j w_e}$ agree on every edge $e$. For the ring this is equality modulo $2\pi$. Write $P$ for the orthogonal projection onto the tensor product of the cluster singlets, meaning the common kernel of all $\sum_{j\in c}T_j(X)$ for traceless $X$ and all clusters.
 
 Take a Hermitian traceless basis $t^a$ with $\operatorname{tr}(t^at^b)=\delta_{ab}/2$. Set $M=d^2-1$, $T_j^a=T_j(t^a)$ and $\Omega_{ij}=\sum_a T_i^aT_j^a$. A square of a vector of operators always denotes a sum of component squares. Define the scalar
 

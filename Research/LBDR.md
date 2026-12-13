@@ -45,29 +45,29 @@ Three short jobs on each of two machines and the long job alone on the third giv
 
 ## Proof of the upper bound
 
-Scale time by $T$ so that $\mathrm{OPT}=1$. This scales lengths, thresholds and finite ratios by the same factor and preserves the priority order. For job $i$ write $s_i,p_i,C_i$ for its NE start, actual length and finish, and $s_i^*,p_i^*,C_i^*$ for the corresponding optimal quantities. In particular, $\max\{b_i,\tau_i\}=c_i(0)\le C_i^*\le1$. Put $\alpha=\min_i\tau_i$.
+Scale time by $T$ so that $\mathrm{OPT}=1$. This scales lengths, thresholds and finite ratios by the same factor and preserves the priority order. For job $i$ write $s_i,p_i,C_i$ for its NE start, actual length and finish, and $s_i^{\ast},p_i^{\ast},C_i^{\ast}$ for the corresponding optimal quantities. In particular, $\max\{b_i,\tau_i\}=c_i(0)\le C_i^{\ast}\le1$. Put $\alpha=\min_i\tau_i$.
 
-Choose a job $k$ with $C_k=C$. The case $C\le1$ is immediate. Suppose $C>1$ and let $S=s_k$, $q=p_k$, $q^*=p_k^*$. Then $S$ is the minimum, over all machines, of their loads due to jobs preceding $k$ in the order. Indeed, starting earlier would strictly improve its finish if $a_k<1$. If $a_k=1$ then $c_k(t)=\max\{t+\tau_k,b_k\}$ and $C>b_k$, so every earlier start still strictly improves the finish. A unilateral move leaves higher-priority jobs unchanged. This argument allows indifference among other jobs.
+Choose a job $k$ with $C_k=C$. The case $C\le1$ is immediate. Suppose $C>1$ and let $S=s_k$, $q=p_k$, $q^{\ast}=p_k^{\ast}$. Then $S$ is the minimum, over all machines, of their loads due to jobs preceding $k$ in the order. Indeed, starting earlier would strictly improve its finish if $a_k<1$. If $a_k=1$ then $c_k(t)=\max\{t+\tau_k,b_k\}$ and $C>b_k$, so every earlier start still strictly improves the finish. A unilateral move leaves higher-priority jobs unchanged. This argument allows indifference among other jobs.
 
 Let $P$ consist of the jobs preceding $k$. The minimum property gives
 
 $$
 mS\le\sum_{i\in P}p_i,\qquad
-\sum_{i\in P}p_i^*\le m-q^*.
+\sum_{i\in P}p_i^{\ast}\le m-q^{\ast}.
 $$
 
 ### Case 1. The critical job reaches its threshold
 
-The next estimate works for **any** common priority order. Let $D=\sum_i(p_i-p_i^*)$. On each NE machine with a job having $p_i>p_i^*$, choose the last such job $j$ and take the prefix ending at $j$, inclusive. Write $J$ for these endpoints and $B$ for the union of the selected prefixes. Every omitted difference is nonpositive. At every endpoint $s_j<s_j^*$, hence $C_j\le C_j^*\le1$. Thus
+The next estimate works for **any** common priority order. Let $D=\sum_i(p_i-p_i^{\ast})$. On each NE machine with a job having $p_i>p_i^{\ast}$, choose the last such job $j$ and take the prefix ending at $j$, inclusive. Write $J$ for these endpoints and $B$ for the union of the selected prefixes. Every omitted difference is nonpositive. At every endpoint $s_j<s_j^{\ast}$, hence $C_j\le C_j^{\ast}\le1$. Thus
 
 $$
-D\le \sum_{j\in J} C_j-\sum_{i\in B}p_i^*.
+D\le \sum_{j\in J} C_j-\sum_{i\in B}p_i^{\ast}.
 $$
 
 If $|J|\le m-1$, each prefix contributes at least $\alpha$ to the second sum, so $D\le(m-1)(1-\alpha)$. If $|J|=m$, choose the highest-priority endpoint $h\in J$. Every job preceding $h$ is in $B$ because each NE machine has an endpoint no earlier than $h$. Consequently $B$ includes the entire optimal machine prefix ending at $h$, along with the other $m-1$ endpoints, none of which can be in this optimal prefix. Therefore
 
 $$
-\sum_{i\in B}p_i^*\ge C_h^*+(m-1)\alpha\ge C_h+(m-1)\alpha.
+\sum_{i\in B}p_i^{\ast}\ge C_h^{\ast}+(m-1)\alpha\ge C_h+(m-1)\alpha.
 $$
 
 This again gives $D\le(m-1)(1-\alpha)$. Now $q=\tau_k$, and the total NE work is at least $mS+q$. It follows that
@@ -81,12 +81,12 @@ Since $\tau_k-\alpha\le\rho$, this gives the claimed bound. Equality at the thre
 
 ### Case 2. The critical job is above its threshold
 
-If $a_k=0$, all jobs in $P$ have zero rate. The two minimum-load inequalities and $q=q^*=b_k\le1$ give $C\le H$. Otherwise put $R=R_k$. We prove $C\le H$ by contradiction. Suppose $C>H$. Then $a_k<1$, since at $a_k=1$ the linear branch would give $C=b_k\le1$. Since $q=b_k-a_k S>0$ and $C=b_k+(1-a_k)S$, we have $R>C>H$.
+If $a_k=0$, all jobs in $P$ have zero rate. The two minimum-load inequalities and $q=q^{\ast}=b_k\le1$ give $C\le H$. Otherwise put $R=R_k$. We prove $C\le H$ by contradiction. Suppose $C>H$. Then $a_k<1$, since at $a_k=1$ the linear branch would give $C=b_k\le1$. Since $q=b_k-a_k S>0$ and $C=b_k+(1-a_k)S$, we have $R>C>H$.
 
-For $i\in P$ with $D_i=p_i-p_i^*>0$, we have $s_i<s_i^*$, $C_i\le C_i^*\le1$, and $p_i=b_i-a_i s_i$ because $p_i>p_i^*\ge\tau_i$. LBDR gives $a_i R\le b_i$, hence $a_i(R-s_i)\le p_i$. The length function is $a_i$-Lipschitz, so
+For $i\in P$ with $D_i=p_i-p_i^{\ast}>0$, we have $s_i<s_i^{\ast}$, $C_i\le C_i^{\ast}\le1$, and $p_i=b_i-a_i s_i$ because $p_i>p_i^{\ast}\ge\tau_i$. LBDR gives $a_i R\le b_i$, hence $a_i(R-s_i)\le p_i$. The length function is $a_i$-Lipschitz, so
 
 $$
-D_i(R-s_i)\le p_i(s_i^*-s_i)=p_i(C_i^*-C_i+D_i).
+D_i(R-s_i)\le p_i(s_i^{\ast}-s_i)=p_i(C_i^{\ast}-C_i+D_i).
 $$
 
 Using $s_i+p_i=C_i$ and $R>1$ gives
@@ -113,19 +113,19 @@ $$
 
 For $s=s_i$ and $t=C_i$ this bounds $(2R-1)^2D_i$ by $F(t)-F(s)$. Summing over the ordered intervals and allowing gaps gives at most $F(1)-F(0)=2R-1$. This proves the same per-machine bound $d$.
 
-It follows that $C=S+q\le 1+d+q-q^*/m$. Since $C>C_k^*$, we have $S>s_k^*$ and job $k$ is also above its threshold in the optimum. On the linear branch $p_k(t)=a_k(R-c_k(t))/(1-a_k)$, so
+It follows that $C=S+q\le 1+d+q-q^{\ast}/m$. Since $C>C_k^{\ast}$, we have $S>s_k^{\ast}$ and job $k$ is also above its threshold in the optimum. On the linear branch $p_k(t)=a_k(R-c_k(t))/(1-a_k)$, so
 
 $$
-\frac{q}{q^*}=\frac{R-C}{R-C_k^*}\le\frac{R-H}{R-1}.
+\frac{q}{q^{\ast}}=\frac{R-C}{R-C_k^{\ast}}\le\frac{R-H}{R-1}.
 $$
 
 Therefore
 
 $$
-C\le 1+d+q^*\left(\frac{R-H}{R-1}-\frac1m\right).
+C\le 1+d+q^{\ast}\left(\frac{R-H}{R-1}-\frac1m\right).
 $$
 
-This affine upper bound in $q^*\in[0,1]$ is at most $H$ at both ends. At zero, use $d\le 1/2\le H-1$ since $R>H\ge3/2$. At one, the expression equals $H+d-(H-1)/(R-1)$, which is at most $H$ since $(R-1)/(2R-1)<1/2\le H-1$. This contradicts $C>H$ and proves the upper bound.
+This affine upper bound in $q^{\ast}\in[0,1]$ is at most $H$ at both ends. At zero, use $d\le 1/2\le H-1$ since $R>H\ge3/2$. At one, the expression equals $H+d-(H-1)/(R-1)$, which is at most $H$ since $(R-1)/(2R-1)<1/2\le H-1$. This contradicts $C>H$ and proves the upper bound.
 
 ## Sharp examples
 
