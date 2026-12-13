@@ -2,6 +2,9 @@
 
 本仓库收录数学证明和中文推导，附原题链接及 Lean 4.28.0 验证记录。每份源码都能独立运行。**A403164 为部分形式化**，其组合计数论证见正文。
 
+> [!NOTE]
+> **[强哥德巴赫猜想研究笔记](Goldbach/README.md)** · 猜想仍未解决。新增 6 份独立的 Lean 辅助证明，以及筛法、删除和加法表换位的分析。详见[形式化范围和复核命令](Goldbach/README.md)。
+
 | Result | Proof notes · 中文 | Lean source | Main declarations |
 |---|---|---|---|
 | Fourth-order recurrence for A137644 | [五项递推为什么会抵消？](A137644.md) | [A137644.lean](A137644.lean) | `A137644.recurrence` |
