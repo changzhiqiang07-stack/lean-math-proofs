@@ -1,0 +1,21 @@
+Lean (version 4.28.0, x86_64-w64-windows-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+
+lean -DwarningAsError=true Zagier.lean
+SHA256 CFA050A6EA12AD5F24236E518E84170826452DF58817498F920EF51603F98AB4
+'Zagier.nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zagier.minus_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zagier.forms_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zagier.forms_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zagier.count_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zagier.A257008' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zagier.A257007' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+
+lean -DwarningAsError=true Geometric.lean
+SHA256 F1FDFEB47BF1B0447E8A35621EBE922B6ECFFF2DC0F8B718F1E6477795A1EBD1
+'Geometric.equal_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometric.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometric.sharp_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometric.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometric.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
