@@ -13,9 +13,9 @@
 
 For [OEIS A137644](https://oeis.org/A137644), R. J. Mathar proposed a five-term recurrence for
 
-$
+$$
 a_n=\sum_{k=0}^n \binom{n+k}{k}\binom{n+k}{n-k}.
-$
+$$
 
 An explicit polynomial of degree five in $k$ turns the linear combination of the five rows into a first difference. The Lean proof starts from the factorial definition of each binomial coefficient and includes both boundary terms.
 
@@ -61,4 +61,3 @@ The [verification log](Verification.txt) includes source hashes, exit codes and 
 For a separate finite check, run `python Check403164.py` with Python 3.10 or later. It compares enumeration by cycle count through length 13 and compares the three class series with the proposed expression through degree 41.
 
 These AI-assisted proofs were developed with OpenAI Codex. The Lean checks establish the formal statements. Historical priority and peer review remain separate questions. This repository makes no claim of first discovery.
-
