@@ -1,0 +1,63 @@
+Lean (version 4.28.0, x86_64-w64-windows-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+
+lean -DwarningAsError=true GoldbachBlocks.lean
+SHA256 0D649FAE0219AFD0C34A8816EE6C24E8F48127389ABA007D6AA093B3932A525C
+'GoldbachBlocks.light_class' depends on axioms: [propext, Quot.sound]
+'GoldbachBlocks.pairs_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBlocks.hits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBlocks.hits_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBlocks.mem_largerEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBlocks.delete_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+
+lean -DwarningAsError=true GoldbachFinite.lean
+SHA256 A1F66BEC7684CF1A01628779D31094104C4E7A1DFE00F410155750F680C2B5B3
+'GoldbachFinite.checked' depends on axioms: [propext]
+'GoldbachFinite.pairs_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachFinite.goldbach_to_1024' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachFinite.resilient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachFinite.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachFinite.remove_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachFinite.thirteen_block_992' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+
+lean -DwarningAsError=true GoldbachParity.lean
+SHA256 44B88080FA8847238A8D1BA3B4BFEC4982E676F07BFC437329A10E178CBB3F39
+'GoldbachParity.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachParity.total_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachParity.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachParity.passing_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachParity.survival_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachParity.no_positive_local_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+
+lean -DwarningAsError=true GoldbachRobust.lean
+SHA256 F4CE518A9454B852568730DBDB94DB0C33D6B03A2274F2B81F2A0B6D5D147153
+'GoldbachRobust.erase_high' depends on axioms: [propext, Quot.sound]
+'GoldbachRobust.minimum_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachRobust.sparse_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachRobust.robustness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachRobust.regular_weight' depends on axioms: [propext, Quot.sound]
+'GoldbachRobust.prime_robustness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+
+lean -DwarningAsError=true GoldbachSieve.lean
+SHA256 FF97BCEB14FB02B5F64567594C1442736AA9E42DB22CFFDE6E0AC9A434D87353
+'GoldbachSieve.many_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSieve.prime_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSieve.modulus_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSieve.success_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSieve.obstruction_58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSieve.representation_58' depends on axioms: [propext, Quot.sound]
+exit code 0
+
+lean -DwarningAsError=true GoldbachSwitch.lean
+SHA256 125BCDEAF0C70DBA0184A4BD5952AD1D53201E6A92F038BB1866A8C6980B3CCD
+'GoldbachSwitch.misses_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSwitch.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSwitch.switch_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSwitch.Example332.actual_spec' depends on axioms: [propext, Quot.sound]
+'GoldbachSwitch.Example332.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSwitch.Example332.genuine_pair' depends on axioms: [propext, Quot.sound]
+'GoldbachSwitch.Example332.countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
