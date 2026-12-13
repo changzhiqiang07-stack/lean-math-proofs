@@ -1,0 +1,140 @@
+Financial engineering | Reproduction log | 2026-12-13
+All commands run inside FinancialEngineering with no third-party packages.
+Lean (version 4.28.0, x86_64-w64-windows-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+python: 3.10.6
+Scope: named Lean statements, finite exact checks and numerical diagnostics.
+Full written arguments are not machine checked. See README.md.
+
+SHA256 of checked sources
+769e1c5cee5aadb58b314867399ed7d288305d14a843d45293547aa46698105e  CheckHeston.py
+86fc8c4e25afeac340dbf667ea846773e54425c92810b5998928bf3a34cd38fd  CheckSVI.py
+b21b19f4c06bc2e6f7b657a2efa49b83a6f358fb902f7096d19333e0085a60ba  CheckWings.py
+821873ee344a557e691d8bc87c0ba7d431c58b9d63c0f6956ed16bba16cf6de4  CIRMean.lean
+da97574ae54efe6f5fd48ccdcc4e753bfabd3c0975cb5f7c01ad39fa6dfc98dd  Heston.lean
+911491601f2323f4db9d16f638e3aad9256df5b655883d921dec5692752d5f71  SVI.lean
+3cf53d2692d0ce435e70ceef3d5bd30377e7e42aea3664e7f8a4f6d4475904b0  SVIScreen.py
+06ff222aa375e8a7d03ef2fa0ba23993118379cd4bbdcf990a39466c2a9d4ca5  Wings.lean
+
+$ python -B CheckHeston.py
+PASS exact moment obstruction: variance 0.0672364963 > 0.04 (rounded).
+PASS 45 exact Turan tests through degree 32, 9 block convolutions.
+PASS 12 floating-point comparisons, 1024 spectral modes each.
+PASS 18 numerical inversion comparisons, including lambda=0 and the linear case.
+exit 0
+
+$ python -B CheckSVI.py
+PASS 150 shapes with rational square roots including wing limits.
+PASS 900 exclusion checks and 12150 two-point identities.
+b=1, rho=0: normalized floor at least 54/3355.
+alpha=-0.99: conflicting shift bounds, width -409/13200.
+exit 0
+
+$ python -B CheckWings.py
+symmetric: sigma threshold in [12030771, 12030772] / 100000000
+skewed: sigma threshold in [5851066, 5851067] / 100000000
+near saturation: sigma threshold in [331074548, 331074549] / 100000000
+one saturated: sigma threshold in [333333333, 333333334] / 100000000
+both saturated: sigma threshold in [333333333, 333333334] / 100000000
+PASS 10 wings, direct derivative identities and threshold bounds.
+exit 0
+
+$ lean -DwarningAsError=true CIRMean.lean
+'CIRMean.square_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRMean.compact_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRMean.saddle_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRMean.saddle_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRMean.variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ lean -DwarningAsError=true Heston.lean
+'Heston.index_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heston.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heston.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heston.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heston.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heston.uniform_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heston.example_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heston.turan_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heston.turan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heston.block_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ lean -DwarningAsError=true SVI.lean
+'SVI.scale_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SVI.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SVI.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SVI.two_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SVI.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SVI.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SVI.strict_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ python -B SVIScreen.py --self-test
+PASS SVI screen: strict, saturated, reflected and excluded examples.
+Strict example: left [0.1235539051, 0.1235539052] right [0.0472766613, 0.0472766614]
+exit 0
+
+$ lean -DwarningAsError=true Wings.lean
+'SVIWing.geometric_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SVIWing.geometric_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SVIWing.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SVIWing.remainder_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SVIWing.remainder_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SVIWing.crossing_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SVIWing.crossing_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SVIWing.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ python -B SVIScreen.py --alpha 0.1 --b 0.5 --rho -0.3 --mu 0.1 --sigma 0.124 --digits 10
+Open Fukasawa interval: certified.
+Left sigma bound [0.1235539051, 0.1235539052]
+Right sigma bound [0.0472766613, 0.0472766614]
+Required sigma bound [0.1235539051, 0.1235539052]
+Single-slice convexity: PASS at sigma = 31/250
+exit 0
+
+$ python -B SVIScreen.py --alpha 0.1 --b 0.5 --rho -0.3 --mu 0.1 --sigma 0.12355390515 --digits 10
+Open Fukasawa interval: certified.
+Left sigma bound [0.1235539051, 0.1235539052]
+Right sigma bound [0.0472766613, 0.0472766614]
+Required sigma bound [0.1235539051, 0.1235539052]
+Single-slice convexity: UNDECIDED at sigma = 2471078103/20000000000
+exit 0
+
+$ python -B SVIScreen.py --alpha 0.1 --b 0.5 --rho -0.3 --mu 0.1 --sigma 0.12355390515 --digits 18
+Open Fukasawa interval: certified.
+Left sigma bound [0.123553905161434207, 0.123553905161434209]
+Right sigma bound [0.047276661320037610, 0.047276661320037611]
+Required sigma bound [0.123553905161434207, 0.123553905161434209]
+Single-slice convexity: FAIL at sigma = 2471078103/20000000000
+exit 0
+
+$ python -B -
+--- stdin ---
+from fractions import Fraction as Q
+from runpy import run_path
+screen = run_path('SVIScreen.py')
+wing = run_path('CheckWings.py')
+for b,p,m in [(Q(1),Q(0),Q(0)), (Q(1,2),Q(-3,10),Q(1,10)),
+              (Q(1333332,1000000),Q(1,2),Q(1,5)), (Q(4,3),Q(1,2),Q(1,5)),
+              (Q(2),Q(0),Q(1,5))]:
+    shape = wing['Smile'](Q(1),b,p,m)
+    bounds = screen['screen'](Q(1),b,p,m,Q(1),15)[1]
+    for w,side in zip(bounds,[shape.reflect(),shape]):
+        other = wing['wing'](side)
+        assert w[0] <= other[1] and other[0] <= w[1]
+        print(b,p,m,screen['interval'](w,15),screen['interval'](other,15))
+print('PASS 10 wing intervals overlap across both algorithms.')
+--- end stdin ---
+1 0 0 [0.120307710516492, 0.120307710516493] [0.120307710516492, 0.120307710516493]
+1 0 0 [0.120307710516492, 0.120307710516493] [0.120307710516492, 0.120307710516493]
+1/2 -3/10 1/10 [0.058510666655978, 0.058510666655979] [0.058510666655978, 0.058510666655979]
+1/2 -3/10 1/10 [0.018987438519669, 0.018987438519671] [0.018987438519670, 0.018987438519671]
+333333/250000 1/2 1/5 [0.047516373789446, 0.047516373789448] [0.047516373789446, 0.047516373789447]
+333333/250000 1/2 1/5 [3.310745481921869, 3.310745481921870] [3.310745481921869, 3.310745481921871]
+4/3 1/2 1/5 [0.047516449457236, 0.047516449457238] [0.047516449457236, 0.047516449457237]
+4/3 1/2 1/5 [3.333333333333333, 3.333333333333334] [3.333333333333333, 3.333333333333334]
+2 0 1/5 [1.428571428571428, 1.428571428571429] [1.428571428571428, 1.428571428571429]
+2 0 1/5 [3.333333333333333, 3.333333333333334] [3.333333333333333, 3.333333333333334]
+PASS 10 wing intervals overlap across both algorithms.
+exit 0
