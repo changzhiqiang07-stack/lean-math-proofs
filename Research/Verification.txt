@@ -1,0 +1,141 @@
+Research notes | Reproduction log | 2026-12-12
+All commands run from the Research directory. Python names denote the interpreters below.
+Lean (version 4.28.0, x86_64-w64-windows-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+python: 3.10.6
+python-numpy: 3.12.16 NumPy 2.3.5 (OPENBLAS_NUM_THREADS=1)
+No external Lean packages. Axiom listings refer to the named declarations.
+Public OEIS reference fetched only by CheckLucas.py --oeis.
+
+SHA256 for the checked sources
+74acc3b3ca971bb23a67de1fd23863a3e26543fadacebc468d7b81a247c8b012  A357520.lean
+9ee313da3370e9e33d3de3a2aa08f740335ee6dc70081de76f5e33110d9b7686  Check79.py
+8d419c5fd33265721ce695ce1b149306cde60f52ced28f2e66f0991f4456f754  CheckLBDR.py
+f9d805054b28962bb06300ec0e428160d0075b8e19188f71ea38f22c52ac2687  CheckLucas.py
+2b6e4501dedfecb7001b0985c0c4bdc150db818149037fbf050215114ac72b1e  CheckTransport.py
+90652d412148eed0273d74c5037258e696c78ea12884b7e147d7f6ef4830b3e6  Flux.lean
+3e268e5360ef5dc0834bc9ad14c411a82ea29a6974187c3ff9e7aa91c6536d3c  LBDR.lean
+ffcff9d4d99b37f975283e49f0484cce24652ef2da1de1173ee11d3923313cde  LBDREstimates.lean
+65de1a914620bf51006338da790100d43123e158026e4c2f7016dff3e64f698c  Rule79.lean
+
+$ lean -DwarningAsError=true A357520.lean
+'A357520.gessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A357520.lucas_extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A357520.all_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A357520.translated_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A357520.zero_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A357520.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A357520.count_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A357520.occurrences_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ python Check79.py
+PASS finite: 2048 seeds, 59394 rows
+PASS periodic: 2046 words, 49144 rows
+exit 0
+
+$ python CheckLBDR.py
+Profiles 2187, pure NE 108, OPT 3, worst NE 9781/2000, PoA 9781/6000
+Checked 15 linear and 125 threshold examples.
+exit 0
+
+$ python CheckLucas.py --oeis
+Lucas counts through degree 10000 [(-2, 125), (-1, 1578), (0, 6695), (1, 1377), (2, 226)]
+Matched 25448 signed-count recurrence instances over 100 pairs of seeds.
+OEIS 0..10000 matched. Source SHA256 e102e836c9bdaca14182294d825ad67f658559c81ca41a7b01cd2284da30de98
+exit 0
+
+$ python-numpy CheckTransport.py
+ring-2  dim=6  slow=2
+  limit     0.00000000, -0.66666667
+  eps=.01   -0.00000000, -0.66666481
+  max errors (.08, .04, .02, .01) 0.00011853 2.963e-05 7.4074e-06 1.8518e-06
+ring-3  dim=15  slow=2
+  limit     0.00000000, -0.25000000
+  eps=.01   0.00000000, -0.24999974
+  max errors (.08, .04, .02, .01) 1.6667e-05 4.1667e-06 1.0417e-06 2.6044e-07
+ring-4  dim=28  slow=2
+  limit     0.00000000, -0.13333333
+  eps=.01   -0.00000000, -0.13333325
+  max errors (.08, .04, .02, .01) 5.2149e-06 1.3037e-06 3.2592e-07 8.1465e-08
+ring-5  dim=45  slow=2
+  limit     0.00000000, -0.08333333
+  eps=.01   0.00000000, -0.08333330
+  max errors (.08, .04, .02, .01) 2.2223e-06 5.5556e-07 1.3889e-07 3.4729e-08
+ring-6  dim=66  slow=2
+  limit     0.00000000, -0.05714286
+  eps=.01   -0.00000000, -0.05714284
+  max errors (.08, .04, .02, .01) 1.1196e-06 2.7988e-07 6.9975e-08 1.7468e-08
+ring-7  dim=91  slow=2
+  limit     0.00000000, -0.04166667
+  eps=.01   0.00000000, -0.04166666
+  max errors (.08, .04, .02, .01) 6.2833e-07 1.5708e-07 3.9268e-08 9.821e-09
+ring-8  dim=120  slow=2
+  limit     0.00000000, -0.03174603
+  eps=.01   0.00000000, -0.03174603
+  max errors (.08, .04, .02, .01) 3.8074e-07 9.5183e-08 2.3788e-08 5.9626e-09
+weighted-[1, 2, 0.5, 4, 1.5]  dim=45  slow=2
+  limit     0.00000000, -0.09433962
+  eps=.01   -0.00000000, -0.09433951
+  max errors (.08, .04, .02, .01) 7.0841e-06 1.7707e-06 4.4266e-07 1.1061e-07
+weighted-[2, 4, 0.5, 1, 1.5]  dim=45  slow=2
+  limit     0.00000000, -0.09433962
+  eps=.01   0.00000000, -0.09433948
+  max errors (.08, .04, .02, .01) 9.3612e-06 2.3397e-06 5.8487e-07 1.463e-07
+three-(0, 0, 0)-(-0.5, 0.25, 1)  dim=545  slow=6
+  limit     0.00000000, -0.05306604, -0.05306604, -0.15919811, -0.15919811, -0.21226415
+  eps=.01   0.00000000, -0.05306600, -0.05306600, -0.15919780, -0.15919780, -0.21226359
+  max errors (.08, .04, .02, .01) 3.5873e-05 8.9649e-06 2.241e-06 5.6033e-07
+three-(0, 0, 0)-(0, 0, 1)  dim=545  slow=6
+  limit     0.00000000, -0.00000000, -0.09433962, -0.09433962, -0.09433962, -0.09433962
+  eps=.01   -0.00000000, -0.00000000, -0.09433951, -0.09433951, -0.09433951, -0.09433951
+  max errors (.08, .04, .02, .01) 7.0841e-06 1.7707e-06 4.4272e-07 1.1106e-07
+three-(0, 0, 1.2)-(0, 1, -0.5)  dim=545  slow=2
+  limit     0.00000000, -0.09433962
+  eps=.01   -0.00000000, -0.09433951
+  max errors (.08, .04, .02, .01) 7.0841e-06 1.7707e-06 4.4265e-07 1.1056e-07
+two-cycles  dim=45  slow=2
+  limit     0.00000000, -1.25000000
+  eps=.01   0.00000000, -1.24996668
+  max errors (.08, .04, .02, .01) 0.0021327 0.00053312 0.00013328 3.3319e-05
+period-pi  dim=15  slow=2
+  limit     0.00000000, -1.00000000
+  eps=.01   -0.00000000, -0.99999583
+  max errors (.08, .04, .02, .01) 0.0002667 6.6668e-05 1.6667e-05 4.1667e-06
+exit 0
+
+$ lean -DwarningAsError=true Flux.lean
+'Flux.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flux.energy_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flux.closed_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flux.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flux.commuting_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flux.energy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ lean -DwarningAsError=true LBDR.lean
+'LBDR.validOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LBDR.noProfitableMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LBDR.noClipping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LBDR.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ lean -DwarningAsError=true LBDREstimates.lean
+'LBDREstimates.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LBDREstimates.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LBDREstimates.one_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LBDREstimates.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ lean -DwarningAsError=true Rule79.lean
+'Rule79.table' does not depend on any axioms
+'Rule79.Wall.freeze' depends on axioms: [propext, Quot.sound]
+'Rule79.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule79.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule79.wall_iff' depends on axioms: [propext, Quot.sound]
+'Rule79.front' depends on axioms: [propext, Quot.sound]
+'Rule79.left_background' depends on axioms: [propext, Quot.sound]
+'Rule79.edge_left' depends on axioms: [propext, Quot.sound]
+'Rule79.edge_right' depends on axioms: [propext, Quot.sound]
+'Rule79.window_formula' depends on axioms: [propext, Quot.sound]
+'Rule79.A266981' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
