@@ -1,7 +1,11 @@
 # 强哥德巴赫猜想的研究笔记
 
 > [!IMPORTANT]
-> **强哥德巴赫猜想仍未解决。** 这里给出有限范围的证明、若干辅助定理，以及对两条证明路线的检验。没有找到反例，也没有证明每个大于 2 的偶数都是两个素数之和。
+> **`未解决 / UNSOLVED`**
+>
+> The strong Goldbach conjecture remains open. We have neither a proof nor a counterexample.
+>
+> 本文只证明有限范围的结论和辅助定理。对任意大于 2 的偶数，仍需证明它至少有一种素数分拆。
 
 ## 主要结果
 
